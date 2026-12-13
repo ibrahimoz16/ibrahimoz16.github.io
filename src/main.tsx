@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { copy, links, skills, selectLang, selectTheme, type Lang, type Theme } from './data';
+import { copy, jewelryProject, links, skills, selectLang, selectTheme, type Lang, type Theme } from './data';
 import './style.css';
 const read=(k:string)=>{try{return localStorage.getItem(k)}catch{return null}};
 const write=(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* storage optional */}};
@@ -69,6 +69,15 @@ class App extends React.Component<Record<string,never>,{lang:Lang;theme:Theme;me
   </svg>
 </div><div className="panel-bottom"><strong>Software × Hardware</strong><span>{t.areas}</span></div></aside></section>
  <section id="projects" className="section"><p className="eyebrow">{t.selected}</p><h2>{t.projectTitle}</h2><p className="section-intro">{t.projectIntro}</p><article className="featured"><div className="feature-copy"><p className="eyebrow">{t.flagship}</p><h3>{t.cafeTitle}</h3><p className="subtitle">{t.cafeSub}</p><p>{t.cafeDesc}</p><ul className="feature-list">{t.cafeFeatures.map(x=><li key={x}>{x}</li>)}</ul><Tags items={['React','TypeScript','Supabase','PostgreSQL','Firebase','PWA']}/><div className="actions"><External href={links.demo} primary>{t.demo}</External><External href={links.demoRepo}>{t.repo}</External></div><small>{t.demoNote}</small></div><div className="feature-image"><div className="browser-bar"><span>● ● ●</span><span>CAFEFLOW / DEMO</span></div><img src="/images/desktop-tables.png" alt={lang==='tr'?'CafeFlow örnek masa yönetimi ekranı':'CafeFlow demo table management dashboard'} width="1440" height="1000" loading="lazy"/><div className="image-caption">CAFEFLOW · PORTFOLIO DEMO</div></div></article>
+ <article className="other-card jewelry-project">
+   <h3>{jewelryProject.name}</h3>
+   <p className="subtitle">{jewelryProject[lang].subtitle}</p>
+   <p>{jewelryProject[lang].description}</p>
+   <Tags items={jewelryProject.technologies}/>
+   <div className="actions">
+     <External href={jewelryProject.url}>{jewelryProject[lang].action}</External>
+   </div>
+ </article>
  <article className="embedded"><div className="embedded-icon" aria-hidden="true">CAN<span>STM32 / ISO-TP</span></div><div><p className="eyebrow">{t.embedded}</p><h3>{t.obdTitle}</h3><p>{t.obdDesc}</p><Tags items={['STM32','Embedded C','CAN Bus','OBD-II','ISO 15765-4']}/><small>{t.obdNote}</small></div></article>
 <h3 className="other-heading">{t.other}</h3>
 

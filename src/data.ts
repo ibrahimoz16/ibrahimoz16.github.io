@@ -11,6 +11,22 @@ export const links = {
  cv:'/Ibrahim_Oz_CV_TR.pdf',
  cvEn:'/Ibrahim_Oz_CV_EN.pdf'
 };
+export const jewelryProject = {
+  url: 'https://ozenkuyumculukbursa.com.tr/',
+  name: 'Özen Kuyumculuk Bursa',
+  technologies: ['HTML5', 'CSS', 'JavaScript', 'DNS', 'HTTPS'],
+  tr: {
+    subtitle: 'Ürün vitrini ve tanıtım sitesi',
+    description: 'Bursa’daki bir kuyumcu için koleksiyonları sergileyen ve ziyaretçileri WhatsApp’a yönlendiren mobil uyumlu bir site geliştirdim. Siteyi özel alan adıyla yayımladım, DNS ve HTTPS erişimini yapılandırdım ve www adresini ana adrese yönlendirdim.',
+    action: 'Canlı siteyi aç',
+  },
+  en: {
+    subtitle: 'Jewelry showcase website',
+    description: 'Built a responsive website for a jewelry shop in Bursa, with product collections and WhatsApp contact. Published it on a custom domain, configured DNS and HTTPS, and redirected www to the main address.',
+    action: 'Visit live site',
+  },
+};
+
 export function selectLang(value: string | null, browserLang='en'): Lang { return value==='en'||value==='tr'?value:browserLang.toLowerCase().startsWith('tr')?'tr':'en'; }
 export function selectTheme(value:string|null, prefersDark:boolean):Theme {return value==='light'||value==='dark'?value:prefersDark?'dark':'light';}
 export const skills = [
